@@ -1,0 +1,14 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+
+# Node / Build caches
+node_modules/
+*.log
+
+# Temporary test outputs
+wasm/test_wasm.js
+wasm/test_wasm.wasm
