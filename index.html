@@ -106,18 +106,83 @@
           A <strong>Sparse Matrix</strong> is a matrix in which the majority of elements are <strong>zero</strong>. Storing all those zeros in a standard 2D array wastes memory and CPU time.
         </p>
 
-        <div class="cards-3">
+        <div class="cards-2">
           <div class="concept-card">
-            <h4>1. The Problem with Dense Storage</h4>
-            <p>An <code>M × N</code> 2D array always allocates <code>M × N × 4</code> bytes, even if 90% of the values are <code>0</code>.</p>
+            <h4>1. The Abstract Data Type (ADT)</h4>
+            <p>An <strong>Abstract Data Type (ADT)</strong> defines a data structure by its logical behavior and supported operations, independent of how it is stored in memory.</p>
+            <p>A <strong>Sparse Matrix</strong> is a matrix in which most elements are zero. Logically, it is a collection of <code>&lt;row, col, value&gt;</code> triples.</p>
+            <p><strong>Basic Operations:</strong></p>
+            <ul class="intro-list">
+              <li><code>Create(maxRow, maxCol)</code> — create an empty sparse matrix.</li>
+              <li><code>Transpose(a)</code> — interchange rows and columns.</li>
+              <li><code>Add(a, b)</code> — add two matrices of the same dimensions.</li>
+              <li><code>Multiply(a, b)</code> — multiply two compatible matrices.</li>
+            </ul>
           </div>
+
           <div class="concept-card">
-            <h4>2. The 3-Tuple (Triplet) Solution</h4>
-            <p>We store only non-zero elements as <code>(Row, Column, Value)</code> triplets, plus a header row <code>(Rows, Cols, Count)</code>.</p>
+            <h4>2. Sparse Matrix Representation</h4>
+            <p>Instead of storing every zero in a 2D array, we store only the <strong>non-zero elements</strong> along with their row and column indices in a <strong>3-tuple (triplet)</strong> table.</p>
+            <p>Row <code>0</code> is the <strong>header row</strong>: <code>(Total Rows, Total Cols, Non-Zero Count)</code>. Each following row stores <code>(Row, Col, Value)</code>.</p>
+            <div class="example-pair">
+              <div>
+                <span class="ex-label">Original (3×3)</span>
+                <table class="mini-table">
+                  <tr><td>0</td><td>0</td><td>5</td></tr>
+                  <tr><td>8</td><td>0</td><td>0</td></tr>
+                  <tr><td>0</td><td>3</td><td>0</td></tr>
+                </table>
+              </div>
+              <div>
+                <span class="ex-label">3-Tuple</span>
+                <table class="mini-table">
+                  <tr><th>R</th><th>C</th><th>V</th></tr>
+                  <tr><td>3</td><td>3</td><td>3</td></tr>
+                  <tr><td>0</td><td>2</td><td>5</td></tr>
+                  <tr><td>1</td><td>0</td><td>8</td></tr>
+                  <tr><td>2</td><td>1</td><td>3</td></tr>
+                </table>
+              </div>
+            </div>
           </div>
+
           <div class="concept-card">
-            <h4>3. Real-World Applications</h4>
-            <p>Used in graph adjacency matrices, scientific simulations, finite element analysis, machine learning, and recommendation systems.</p>
+            <h4>3. Transposing a Matrix</h4>
+            <p><strong>Transpose</strong> interchanges the rows and columns of a matrix: an element at <code>(i, j)</code> moves to <code>(j, i)</code>.</p>
+            <p>In 3-tuple form, the header becomes <code>(Cols, Rows, Count)</code>, and each triplet <code>(r, c, v)</code> becomes <code>(c, r, v)</code>, ordered by the new row index.</p>
+            <div class="example-pair">
+              <div>
+                <span class="ex-label">A (3-Tuple)</span>
+                <table class="mini-table">
+                  <tr><th>R</th><th>C</th><th>V</th></tr>
+                  <tr><td>3</td><td>3</td><td>2</td></tr>
+                  <tr><td>0</td><td>2</td><td>5</td></tr>
+                  <tr><td>1</td><td>0</td><td>8</td></tr>
+                </table>
+              </div>
+              <div>
+                <span class="ex-label">Aᵀ (3-Tuple)</span>
+                <table class="mini-table">
+                  <tr><th>R</th><th>C</th><th>V</th></tr>
+                  <tr><td>3</td><td>3</td><td>2</td></tr>
+                  <tr><td>0</td><td>1</td><td>8</td></tr>
+                  <tr><td>2</td><td>0</td><td>5</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <h4>4. Matrix Multiplication</h4>
+            <p>Two matrices <code>A (m×n)</code> and <code>B (n×p)</code> can be multiplied only when <strong>columns of A = rows of B</strong>, producing <code>C (m×p)</code>.</p>
+            <p>Each entry <code>C[i][j] = Σ A[i][k] × B[k][j]</code>. For sparse matrices, we multiply only matching non-zero terms where <code>A.col == B.row</code> and sum them.</p>
+            <div class="example-box">
+              <span class="ex-label">Example: A (2×2) × B (2×2)</span>
+              <p class="ex-steps">
+                <code>A[0][1]=3</code>, <code>B[1][0]=4</code> → <code>C[0][0] = 3 × 4 = 12</code><br />
+                <code>A[1][0]=2</code>, <code>B[0][1]=5</code> → <code>C[1][1] = 2 × 5 = 10</code>
+              </p>
+            </div>
           </div>
         </div>
 
