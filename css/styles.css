@@ -191,7 +191,7 @@ body {
 .explore-split, .input-matrices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 768px) { .explore-split, .input-matrices-grid { grid-template-columns: 1fr; } }
 
-.panel-box { background: var(--bg); padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); }
+.panel-box { background: var(--bg); padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); overflow-x: auto; max-width: 100%; }
 .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
 .dim-controls { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
 .dim-controls input { width: 48px; padding: 4px; border: 1px solid var(--border); border-radius: 4px; }
@@ -266,3 +266,16 @@ body {
 }
 
 .viz-canvas { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+
+@media (max-width: 600px) {
+  .topbar { padding: 10px 12px; }
+  .app-container { margin: 14px auto; padding: 0 10px; }
+  .welcome-card, .content-card, .viz-stage { padding: 16px; }
+  .welcome-header h1 { font-size: 1.45rem; }
+  .college-title { font-size: 1.05rem; }
+  .nav-step { padding: 5px 8px; font-size: 0.78rem; }
+  .nav-arrow { display: none; }
+  .team-row { flex-direction: column; }
+  .usn-input { max-width: 100%; }
+  .page-actions { flex-wrap: wrap; }
+}
