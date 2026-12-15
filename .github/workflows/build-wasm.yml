@@ -1,0 +1,45 @@
+name: Build Sparse Matrix WebAssembly
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+
+      - name: Verify Emscripten version
+        run: emcc --version
+
+      - name: Compile C backend to WebAssembly
+        run: |
+          mkdir -p wasm
+          emcc src/sparse_engine.c -o wasm/sparse_engine.js \
+            -O2 \
+            -s WASM=1 \
+            -s MODULARIZE=1 \
+            -s EXPORT_NAME=SparseEngineModule \
+            -s EXPORTED_FUNCTIONS="[_malloc,_free,_sparse_convert,_sparse_simple_transpose,_sparse_fast_transpose,_sparse_add,_sparse_subtract,_sparse_multiply,_sparse_search_update,_sparse_memory_analysis,_sparse_get_last_json,_sparse_free_result]" \
+            -s EXPORTED_RUNTIME_METHODS="['ccall','cwrap','UTF8ToString','HEAP32']" \
+            -s ALLOW_MEMORY_GROWTH=1
+          ls -lh wasm/sparse_engine.js wasm/sparse_engine.wasm
+
+      - name: Upload WebAssembly artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparse-engine-wasm
+          path: |
+            wasm/sparse_engine.js
+            wasm/sparse_engine.wasm
+          if-no-files-found: error
